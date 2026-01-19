@@ -1,0 +1,187 @@
+/* ===== TRAVEL JOURNAL PINK THEME ===== */
+
+/* Root styling */
+.root {
+    -fx-font-family: 'Segoe UI', Arial, sans-serif;
+    -fx-font-size: 12px;
+}
+
+/* Label styling */
+.label {
+    -fx-text-fill: #4a4a4a;
+}
+
+/* TextField and TextArea styling */
+.text-field,
+.text-area {
+    -fx-control-inner-background: #FFF8FC;
+    -fx-text-fill: #333333;
+    -fx-border-color: #FFB6D9;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-padding: 8;
+    -fx-font-size: 12px;
+    -fx-highlight-fill: #FFD9E6;
+}
+
+.text-field:focused,
+.text-area:focused {
+    -fx-border-color: #FF1493;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.3), 8, 0, 0, 2);
+}
+
+/* ComboBox styling */
+.combo-box {
+    -fx-border-color: #FFB6D9;
+    -fx-border-radius: 5;
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 8;
+}
+
+.combo-box:focused {
+    -fx-border-color: #FF1493;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.3), 8, 0, 0, 2);
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #FFB6D9;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected {
+    -fx-background-color: #FFD9E6;
+    -fx-text-fill: #FF1493;
+}
+
+/* DatePicker styling */
+.date-picker {
+    -fx-border-color: #FFB6D9;
+    -fx-border-radius: 5;
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 8;
+}
+
+.date-picker:focused {
+    -fx-border-color: #FF1493;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.3), 8, 0, 0, 2);
+}
+
+/* Slider styling */
+.slider {
+    -fx-padding: 10;
+}
+
+.slider .thumb {
+    -fx-background-color: #FF1493;
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.4), 6, 0, 0, 2);
+}
+
+.slider .track {
+    -fx-background-color: linear-gradient(to right, #FFB6D9, #FF69B4);
+}
+
+/* Button styling */
+.button {
+    -fx-font-weight: bold;
+    -fx-padding: 10 25;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+/* Save Button */
+#btnSave {
+    -fx-background-color: linear-gradient(to right, #FF1493, #FF69B4);
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.3), 5, 0, 0, 1);
+}
+
+#btnSave:hover {
+    -fx-background-color: linear-gradient(to right, #E00D7B, #FF1493);
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.5), 8, 0, 0, 2);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+#btnSave:pressed {
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.2), 3, 0, 0, 1);
+}
+
+/* Show Button */
+#btnShow {
+    -fx-background-color: linear-gradient(to right, #FF69B4, #FFB6D9);
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.3), 5, 0, 0, 1);
+}
+
+#btnShow:hover {
+    -fx-background-color: linear-gradient(to right, #FF1493, #FF69B4);
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.5), 8, 0, 0, 2);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+#btnShow:pressed {
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.2), 3, 0, 0, 1);
+}
+
+/* Delete Button */
+#btnDelete {
+    -fx-background-color: linear-gradient(to right, #FF6B9D, #FF1493);
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.3), 5, 0, 0, 1);
+}
+
+#btnDelete:hover {
+    -fx-background-color: linear-gradient(to right, #FF1493, #E00D7B);
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.5), 8, 0, 0, 2);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+#btnDelete:pressed {
+    -fx-effect: dropshadow(gaussian, rgba(255, 105, 180, 0.2), 3, 0, 0, 1);
+}
+
+/* Separator */
+.separator {
+    -fx-border-color: #FFB6D9;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: linear-gradient(to right, #FFB6D9, #FF69B4);
+    -fx-background-radius: 5;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: linear-gradient(to right, #FF1493, #FF69B4);
+}
+
+/* VBox Cards */
+.vbox {
+    -fx-border-color: #FFB6D9;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-background-color: #FFFFFF;
+    -fx-padding: 15;
+}
+
+/* Text styling for headers */
+.header-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #FF1493;
+}

@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.image.ImageView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="app.controller.TravelController"
+            style="-fx-background-color: linear-gradient(to bottom, #FFF8FB, #FFF0F5);">
+
+    <top>
+        <VBox alignment="CENTER" spacing="5" style="-fx-padding: 25; -fx-background-color: linear-gradient(to bottom, #FFE8F0, #FFD9E6); -fx-border-color: #FFB6D9; -fx-border-width: 0 0 1 0;">
+            <Label text="Travel Journal" style="-fx-font-size: 48px; -fx-font-family: 'Brush Script MT', 'Lucida Handwriting', cursive; -fx-text-fill: #C97A96; -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 3, 0, 0, 1);"/>
+            <Label text="Log Your Adventure!" style="-fx-font-size: 16px; -fx-font-family: 'Cardinal Fruit'; -fx-text-fill: #E8A8C8; -fx-padding: 0;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.5" style="-fx-background-color: transparent;">
+            <!-- LEFT: Input Form -->
+            <ScrollPane style="-fx-background-color: transparent; -fx-border-color: transparent;" fitToWidth="true">
+            <VBox spacing="18" style="-fx-background-color: transparent; -fx-padding: 25;">
+                <!-- Trip Type Card -->
+                <VBox spacing="8" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                    <Label text="Trip Type" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                    <ComboBox fx:id="cbTripType" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman';"/>
+                </VBox>
+
+                <!-- Name and Date Row -->
+                <HBox spacing="18">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                        <Label text="Journey Name" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                        <TextField fx:id="tfName" promptText="Enter journey name..." style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-control-inner-background: #FFFBFD;"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                        <Label text="Date" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                        <DatePicker fx:id="dpDate" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman';"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Place and Duration Row -->
+                <HBox spacing="18">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                        <Label text="Destination" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                        <TextField fx:id="tfPlace" promptText="Where did you go?" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-control-inner-background: #FFFBFD;"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                        <Label text="Duration" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                        <TextField fx:id="tfDuration" promptText="e.g., 3 days 2 nights" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-control-inner-background: #FFFBFD;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Mood and Weather Row -->
+                <HBox spacing="18">
+                    <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                        <Label text="Mood" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                        <ComboBox fx:id="cbMood" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman';"/>
+                    </VBox>
+                    <VBox spacing="8" HBox.hgrow="ALWAYS" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                        <Label text="Weather" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                        <ComboBox fx:id="cbWeather" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman';"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Expectation Card -->
+                <VBox spacing="8" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                    <Label text="Expectations" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                    <TextArea fx:id="taExpectation" prefRowCount="2" promptText="What did you expect from this journey?" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-control-inner-background: #FFFBFD;"/>
+                </VBox>
+
+                <!-- Reality Card -->
+                <VBox spacing="8" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                    <Label text="Reality" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                    <TextArea fx:id="taReality" prefRowCount="2" promptText="How was it really?" style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-control-inner-background: #FFFBFD;"/>
+                </VBox>
+
+                <!-- Rating Card -->
+                <VBox spacing="10" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                    <Label text="Rating" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                    <Slider fx:id="sliderRating" min="1" max="5" value="3" majorTickUnit="1" minorTickCount="0" snapToTicks="true" showTickMarks="true" showTickLabels="true" style="-fx-padding: 10;"/>
+                    <Label fx:id="lblStars" text="★★★☆☆" style="-fx-font-size: 22px; -fx-alignment: CENTER; -fx-text-fill: #D4A5B8;"/>
+                </VBox>
+
+                <!-- Photo Card -->
+                <VBox spacing="8" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                    <Label text="📸 Let your moment live here!" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #C97A96;"/>
+                    <VBox fx:id="photoPreviewBox" alignment="CENTER" prefHeight="220" style="-fx-background-color: linear-gradient(to bottom, #FFF0F5, #FFFBFD); -fx-border-color: #FFE8F0; -fx-border-width: 2; -fx-border-radius: 6; -fx-border-style: dashed;">
+                        <ImageView fx:id="imgPreview" fitWidth="200" fitHeight="200" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 3, 0, 0, 1);"/>
+                        <Label fx:id="lblPhotoPlaceholder" text="No photo selected" style="-fx-text-fill: #D4A5B8; -fx-font-size: 12px; -fx-font-style: italic;"/>
+                    </VBox>
+                    <HBox spacing="10" alignment="CENTER">
+                        <Button text="📤 Upload Photo" fx:id="btnUploadPhoto" style="-fx-padding: 10 20; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-background-color: #E8A8C8; -fx-text-fill: #FFFFFF; -fx-border-radius: 6; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, rgba(212, 165, 184, 0.2), 3, 0, 0, 1);"/>
+                        <Button text="✕ Clear Photo" fx:id="btnClearPhoto" style="-fx-padding: 10 20; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-background-color: #C9A5B8; -fx-text-fill: #FFFFFF; -fx-border-radius: 6; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, rgba(212, 165, 184, 0.2), 3, 0, 0, 1);"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Note Card -->
+                <VBox spacing="8" style="-fx-border-radius: 8; -fx-background-color: #FFFFFF; -fx-padding: 18; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.1), 4, 0, 0, 1);">
+                    <Label text="Notes" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                    <TextArea fx:id="taNote" prefRowCount="3" promptText="Write your memories and reflections..." style="-fx-padding: 8; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-control-inner-background: #FFFBFD;"/>
+                </VBox>
+            </VBox>
+            </ScrollPane>
+
+            <!-- RIGHT: Output List + Photo Preview (VERTICAL SPLIT) -->
+            <SplitPane orientation="VERTICAL" dividerPositions="0.55" style="-fx-background-color: transparent;">
+                <!-- Journey List Section -->
+                <VBox spacing="6" style="-fx-padding: 8; -fx-background-color: linear-gradient(to bottom, #FFFBFD, #FFF8FB); -fx-border-color: #FFD9E6; -fx-border-width: 0 0 1 1;">
+                    <Label text="Journey List" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                    <TextArea fx:id="taOutput" editable="false" wrapText="true" VBox.vgrow="ALWAYS" style="-fx-padding: 10; -fx-border-radius: 8; -fx-background-radius: 8; -fx-control-inner-background: #FFF8F9; -fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-font-size: 11px; -fx-font-family: 'Consolas', 'Courier New', monospace; -fx-focus-color: transparent;"/>
+                </VBox>
+                
+                <!-- Photo Preview Section -->
+                <VBox spacing="6" style="-fx-padding: 8; -fx-background-color: linear-gradient(to bottom, #FFFBFD, #FFF8FB); -fx-border-color: #FFD9E6; -fx-border-width: 0 0 0 1;">
+                    <Label text="Photo Preview" style="-fx-font-size: 13px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-text-fill: #A67B8F;"/>
+                    <VBox fx:id="photoOutputBox" alignment="CENTER" VBox.vgrow="ALWAYS" spacing="8" style="-fx-padding: 10; -fx-background-color: linear-gradient(to bottom, #FFF8FB, #FFF0F5); -fx-border-color: #E8A8C8; -fx-border-width: 2; -fx-border-radius: 8; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(220, 150, 180, 0.15), 4, 0, 0, 1);">
+                        <VBox alignment="CENTER" spacing="5" style="-fx-border-color: #FFD9E6; -fx-border-width: 1; -fx-border-radius: 6; -fx-padding: 8; -fx-background-color: #FFFFFF;">
+                            <ImageView fx:id="imgOutputPreview" fitWidth="140" fitHeight="140" preserveRatio="true" style="-fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.08), 3, 0, 0, 1);"/>
+                        </VBox>
+                        <Label fx:id="lblOutputPhotoPlaceholder" text="Select a journal to view photo" style="-fx-text-fill: #D4A5B8; -fx-font-size: 10px; -fx-font-style: italic;"/>
+                    </VBox>
+                </VBox>
+            </SplitPane>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <VBox spacing="10" style="-fx-border-color: #FFD9E6; -fx-border-width: 1 0 0 0; -fx-padding: 18; -fx-background-color: #FFFBFD;">
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <padding>
+                    <Insets top="0" right="10" bottom="0" left="10"/>
+                </padding>
+                <Button text="Save" fx:id="btnSave" style="-fx-padding: 10 24; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-background-color: #D4A5B8; -fx-text-fill: #FFFFFF; -fx-border-radius: 6; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, rgba(212, 165, 184, 0.2), 3, 0, 0, 1);"/>
+                <Button text="View All" fx:id="btnShow" style="-fx-padding: 10 24; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-background-color: #E8A8C8; -fx-text-fill: #FFFFFF; -fx-border-radius: 6; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, rgba(212, 165, 184, 0.2), 3, 0, 0, 1);"/>
+                <Separator orientation="VERTICAL" style="-fx-padding: 0;"/>
+                <Label text="Delete #:" style="-fx-font-weight: bold; -fx-font-family: 'Times New Roman'; -fx-text-fill: #A67B8F;"/>
+                <TextField fx:id="tfDeleteIndex" prefWidth="50" promptText="0" style="-fx-padding: 8; -fx-border-radius: 5; -fx-background-radius: 5; -fx-font-family: 'Times New Roman';"/>
+                <Button text="Delete" fx:id="btnDelete" style="-fx-padding: 10 20; -fx-font-size: 12px; -fx-font-family: 'Times New Roman'; -fx-font-weight: bold; -fx-background-color: #D9A0C0; -fx-text-fill: #FFFFFF; -fx-border-radius: 6; -fx-background-radius: 6; -fx-effect: dropshadow(gaussian, rgba(212, 165, 184, 0.2), 3, 0, 0, 1);"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>
